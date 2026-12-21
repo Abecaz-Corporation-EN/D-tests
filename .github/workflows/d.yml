@@ -1,0 +1,28 @@
+name: D Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install DMD
+        uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: dmd
+
+      - name: Compiling D...
+        run: dmd -of=main d/main.d
+
+      - name: Executing
+        run: ./main
+
+      - name: Finalized!
+        run: echo "Finalized!"
